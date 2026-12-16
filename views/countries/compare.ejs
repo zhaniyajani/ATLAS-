@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+<div class="container">
+  <h1>Compare countries</h1>
+
+  <form class="search search--short" action="/compare" method="GET">
+    <div>
+      <label for="country1">Country 1</label>
+      <select id="country1" name="country1">
+        <option value="">Choose a country</option>
+        <% countries.forEach(function (c) { %>
+          <option value="<%= c.code %>" <%= c === country1 ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="country2">Country 2</label>
+      <select id="country2" name="country2">
+        <option value="">Choose a country</option>
+        <% countries.forEach(function (c) { %>
+          <option value="<%= c.code %>" <%= c === country2 ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <button class="button">Compare</button>
+  </form>
+
+  <% if (error) { %><p class="error-box"><%= error %></p><% } %>
+
+  <% if (country1 && country2 && !error) { %>
+    <table class="compare">
+      <thead>
+        <tr>
+          <th></th>
+          <% [country1, country2].forEach(function (country) { %>
+            <th><a href="/countries/<%= country.code %>"><img src="/posters/<%= country.code %>.jpg" alt=""><%= country.name %></a></th>
+          <% }) %>
+        </tr>
+      </thead>
+      <tbody>
+        <% indicators.forEach(function (item) { %>
+          <tr>
+            <th><%= item.name %><span><%= item.help %></span></th>
+            <% [country1, country2].forEach(function (country) { const number = country[item.field]; %>
+              <td><b><%= format(number) %></b><span><%= item.unit %><%= number && number.year ? ', ' + number.year : '' %></span></td>
+            <% }) %>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <%# the link to Zhaniya's project, if it is running %>
+    <% if (countryCompareUrl) { %>
+      <p>See how the numbers changed over the years:
+        <a href="<%= countryCompareUrl %>/result?country1=<%= country1.code %>&country2=<%= country2.code %>&indicator=FP.CPI.TOTL.ZG&fromYear=2010&toYear=2024">open Country Compare</a>
+      </p>
+    <% } %>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>
