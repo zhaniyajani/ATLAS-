@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+<div class="container">
+  <h1>Countries</h1>
+
+  <form class="search" action="/countries" method="GET">
+    <div class="search__text">
+      <label for="q">Country or capital</label>
+      <input id="q" name="q" value="<%= q %>">
+    </div>
+    <div>
+      <label for="continent">Continent</label>
+      <select id="continent" name="continent">
+        <option value="">All</option>
+        <% ['Africa', 'Asia', 'Europe', 'North America', 'Oceania', 'South America'].forEach(function (name) { %>
+          <option <%= name === continent ? 'selected' : '' %>><%= name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="sort">Sort by</label>
+      <select id="sort" name="sort">
+        <option value="name">Name</option>
+        <option value="population" <%= sort === 'population' ? 'selected' : '' %>>Largest population</option>
+        <option value="inflation" <%= sort === 'inflation' ? 'selected' : '' %>>Lowest inflation</option>
+      </select>
+    </div>
+    <button class="button">Search</button>
+  </form>
+
+  <p class="soft">Found: <%= total %></p>
+
+  <% if (countries.length === 0) { %>
+    <p class="empty">No countries found. <a href="/countries">Show all</a></p>
+  <% } %>
+
+  <div class="posters">
+    <% countries.forEach(function (country) { %>
+      <a class="poster" href="/countries/<%= country.code %>">
+        <img src="/posters/<%= country.code %>.jpg" alt="">
+        <span class="poster__name"><%= country.name %></span>
+        <% if (sort === 'population') { %>
+          <span class="soft">Population: <%= format(country.population) %></span>
+        <% } else if (sort === 'inflation') { %>
+          <span class="soft">Inflation: <%= format(country.inflation) %>%</span>
+        <% } else { %>
+          <span class="soft"><%= country.capital %>, <%= country.continent %></span>
+        <% } %>
+      </a>
+    <% }) %>
+  </div>
+
+  <%# page numbers. The links keep the search words and the sorting %>
+  <% if (pages > 1) { %>
+    <nav class="pages">
+      <% for (let i = 1; i <= pages; i++) { %>
+        <a class="<%= i === page ? 'is-current' : '' %>" href="/countries?q=<%= encodeURIComponent(q) %>&continent=<%= encodeURIComponent(continent) %>&sort=<%= encodeURIComponent(sort) %>&page=<%= i %>"><%= i %></a>
+      <% } %>
+    </nav>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+<div class="container country">
+  <img class="country__poster" src="/posters/<%= country.code %>.jpg" alt="Poster of <%= country.name %>">
+  <div>
+    <h1><%= country.name %></h1>
+    <p class="lead"><%= country.description %></p>
+    <dl class="facts">
+      <div><dt>Capital</dt><dd><%= country.capital %></dd></div>
+      <div><dt>Currency</dt><dd><%= country.currency %></dd></div>
+      <div><dt>Languages</dt><dd><%= country.languages %></dd></div>
+      <div><dt>Best time</dt><dd><%= country.bestTime %></dd></div>
+    </dl>
+    <div class="actions">
+      <a class="button" href="/trips/new?country=<%= country._id %>">Plan a trip here</a>
+      <a class="button button--light" href="/holidays?country=<%= country.code %>&year=<%= new Date().getFullYear() + 1 %>">Holidays</a>
+    </div>
+  </div>
+</div>
+
+<section class="container">
+  <h2>Five numbers of the World Bank</h2>
+  <dl class="numbers">
+    <% indicators.forEach(function (item) { const number = country[item.field]; %>
+      <div>
+        <dt><%= item.name %></dt>
+        <dd><%= format(number) %></dd>
+        <dd class="numbers__unit"><%= item.unit %><%= number && number.year ? ', ' + number.year : '' %></dd>
+      </div>
+    <% }) %>
+  </dl>
+  <p>
+    <a href="/compare?country1=<%= country.code %>&country2=<%= country.code === 'ITA' ? 'JPN' : 'ITA' %>">Compare with another country</a>
+    <%# the link to Zhaniya's project, if it is running %>
+    <% if (countryCompareUrl) { %>
+      or <a href="<%= countryCompareUrl %>/country/<%= country.code %>">open <%= country.name %> in Country Compare</a>
+    <% } %>
+  </p>
+</section>
+
+<section class="container">
+  <h2>Cities</h2>
+  <% if (cities.length === 0) { %><p>No cities here yet.</p><% } %>
+  <div class="cities">
+    <% cities.forEach(function (city) { %>
+      <%- include('../partials/city-card', { city: city, country: country }) %>
+    <% }) %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container">
+    <h1>Where will you go next?</h1>
+    <p>Pick a coloured country on the map. See its numbers, holidays and cities, then plan your trip.</p>
+  </div>
+  <div class="map-scroll"><%- include('partials/map') %></div>
+</section>
+
+<section class="container split">
+  <div>
+    <h2>Not sure between two?</h2>
+    <p>Put two countries side by side and compare five numbers of the World Bank that are useful for a traveller.</p>
+  </div>
+  <form class="versus" action="/compare" method="GET">
+    <div>
+      <label for="country1">First country</label>
+      <select id="country1" name="country1">
+        <% countries.forEach(function (c) { %>
+          <option value="<%= c.code %>" <%= c.code === 'ITA' ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="country2">Second country</label>
+      <select id="country2" name="country2">
+        <% countries.forEach(function (c) { %>
+          <option value="<%= c.code %>" <%= c.code === 'JPN' ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <button class="button">Compare</button>
+  </form>
+</section>
+
+<%# our individual projects %>
+<section class="origins">
+  <div class="container">
+    <h2>Where ATLAS began</h2>
+    <p class="origins__lead">Before this site each of us built a smaller one. ATLAS puts both ideas together.</p>
+    <div class="origins__list">
+      <a class="origin" href="https://github.com/zhaniyajani/country-compare">
+        <img src="/projects/country-compare.png" alt="The home page of Country Compare">
+        <h3>Country Compare</h3>
+        <p>Zhaniya’s project with World Bank indicators. Its five indicators became our Compare page.</p>
+      </a>
+      <a class="origin" href="https://github.com/ibragimovarmn-dotcom/holiday-planner">
+        <img src="/projects/holiday-planner.png" alt="The home page of Holiday Planner">
+        <h3>Holiday Planner</h3>
+        <p>Ramina’s project with public holidays. It became our Holidays page and the holidays inside trips.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
