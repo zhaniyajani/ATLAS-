@@ -1,6 +1,7 @@
 // cities: full CRUD (create, read, update, delete)
 const City = require('../models/City');
 const Country = require('../models/Country');
+const Activity = require('../models/Activity');
 const getErrors = require('../utils/getErrors');
 
 // finds the city or throws a 404 error
@@ -106,6 +107,19 @@ exports.update = async function (req, res, next) {
 exports.remove = async function (req, res, next) {
   try {
     const city = await findCity(req.params.id);
+
+    // activities of trips keep the id of the city; if we delete the city,
+    // these activities lose their place, so such a city cannot be deleted
+    const used = await Activity.countDocuments({ city: city._id });
+    if (used > 0) {
+      res.status(400);
+      return res.render('cities/show', {
+        title: city.name,
+        city: city,
+        error: 'This city is used in ' + used + ' activities of trips, so it cannot be deleted'
+      });
+    }
+
     await city.deleteOne();
     res.redirect('/cities');
   } catch (err) {

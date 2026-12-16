@@ -4,6 +4,8 @@
   <div>
     <p><a href="/countries/<%= city.country.code %>"><%= city.country.name %></a></p>
     <h1><%= city.name %></h1>
+    <%# locals.error: the message is there only when the city could not be deleted %>
+    <% if (locals.error) { %><p class="error-box"><%= error %></p><% } %>
     <p class="lead"><%= city.description %></p>
     <h3>What to see</h3>
     <p><%= city.sights %></p>
