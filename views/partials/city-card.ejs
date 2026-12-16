@@ -1,0 +1,10 @@
+<%# city-card.ejs : one city in a list. If there is no photo, the name is the picture %>
+<a class="city-card" href="/cities/<%= city._id %>">
+  <% if (city.image) { %>
+    <img src="/uploads/<%= city.image %>" alt="">
+    <b><%= city.name %></b>
+  <% } else { %>
+    <span class="city-card__tile"><b><%= city.name %></b></span>
+  <% } %>
+  <span><%= country.name %></span>
+</a>

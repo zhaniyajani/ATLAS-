@@ -1,0 +1,50 @@
+<%# form.ejs : one page for a new city and for editing. "id" is empty for a new city %>
+<%- include('../partials/header') %>
+<div class="sheet">
+  <h1><%= title %></h1>
+
+  <%# novalidate: the browser checks nothing, so we can see the messages from the server.
+      enctype is needed to send a file %>
+  <form action="<%= id ? '/cities/' + id + '/edit' : '/cities' %>" method="POST" enctype="multipart/form-data" novalidate>
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" value="<%= form.name %>">
+      <% if (errors.name) { %><p class="field__error"><%= errors.name %></p><% } %>
+    </div>
+
+    <div class="field">
+      <label for="country">Country</label>
+      <select id="country" name="country">
+        <option value="">Choose a country</option>
+        <% countries.forEach(function (c) { %>
+          <option value="<%= c._id %>" <%= String(c._id) === String(form.country) ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+      <% if (errors.country) { %><p class="field__error"><%= errors.country %></p><% } %>
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4"><%= form.description %></textarea>
+      <% if (errors.description) { %><p class="field__error"><%= errors.description %></p><% } %>
+    </div>
+
+    <div class="field">
+      <label for="sights">What to see</label>
+      <input id="sights" name="sights" value="<%= form.sights %>">
+      <% if (errors.sights) { %><p class="field__error"><%= errors.sights %></p><% } %>
+    </div>
+
+    <div class="field">
+      <label for="image">Photo (JPG, PNG or WebP, not required)</label>
+      <input id="image" name="image" type="file">
+      <% if (errors.image) { %><p class="field__error"><%= errors.image %></p><% } %>
+    </div>
+
+    <div class="actions">
+      <button class="button">Save</button>
+      <a class="button button--light" href="<%= id ? '/cities/' + id : '/cities' %>">Cancel</a>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>

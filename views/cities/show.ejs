@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<div class="container country">
+  <img class="country__poster" src="<%= city.image ? '/uploads/' + city.image : '/posters/' + city.country.code + '.jpg' %>" alt="">
+  <div>
+    <p><a href="/countries/<%= city.country.code %>"><%= city.country.name %></a></p>
+    <h1><%= city.name %></h1>
+    <p class="lead"><%= city.description %></p>
+    <h3>What to see</h3>
+    <p><%= city.sights %></p>
+    <div class="actions">
+      <a class="button" href="/trips/new?country=<%= city.country._id %>">Plan a trip here</a>
+      <% if (user && user.role === 'admin') { %>
+        <a class="button button--light" href="/cities/<%= city._id %>/edit">Edit</a>
+        <%# confirm() asks the user, "return false" stops the form %>
+        <form action="/cities/<%= city._id %>/delete" method="POST" onsubmit="return confirm('Delete this city?')">
+          <button class="button button--light">Delete</button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

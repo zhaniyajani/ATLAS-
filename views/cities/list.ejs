@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<div class="container">
+  <div class="heading">
+    <h1>Cities</h1>
+    <% if (user && user.role === 'admin') { %><a class="button" href="/cities/new">Add a city</a><% } %>
+  </div>
+  <div class="cities">
+    <% cities.forEach(function (city) { %>
+      <%- include('../partials/city-card', { city: city, country: city.country }) %>
+    <% }) %>
+  </div>
+</div>
+<%- include('../partials/footer') %>
