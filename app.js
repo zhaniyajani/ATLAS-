@@ -11,6 +11,13 @@ const connectDB = require('./config/db');
 const formatDate = require('./utils/formatDate');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
+// without these two lines in .env the server cannot work, so we stop at once
+// with a clear message instead of a strange error on the first request
+if (!process.env.MONGODB_URI || !process.env.SESSION_SECRET) {
+  console.log('Fill in MONGODB_URI and SESSION_SECRET in the file .env (see .env.example)');
+  process.exit(1);
+}
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
