@@ -1,0 +1,44 @@
+<%# activity.ejs : one page for a new activity and for editing %>
+<%- include('../partials/header') %>
+<div class="sheet">
+  <p><a href="/trips/<%= trip._id %>"><%= trip.title %></a>, <%= formatDate(trip.startDate) %> to <%= formatDate(trip.endDate) %></p>
+  <h1><%= title %></h1>
+
+  <form action="/trips/<%= trip._id %>/activities<%= id ? '/' + id + '/edit' : '' %>" method="POST" novalidate>
+    <div class="field">
+      <label for="title">What are you going to do?</label>
+      <input id="title" name="title" value="<%= form.title %>">
+      <% if (errors.title) { %><p class="field__error"><%= errors.title %></p><% } %>
+    </div>
+
+    <div class="field">
+      <label for="city">City</label>
+      <select id="city" name="city">
+        <option value="">Choose a city</option>
+        <% cities.forEach(function (c) { %>
+          <option value="<%= c._id %>" <%= String(c._id) === String(form.city) ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+      <% if (errors.city) { %><p class="field__error"><%= errors.city %></p><% } %>
+    </div>
+
+    <div class="pair">
+      <div class="field">
+        <label for="date">Day</label>
+        <input id="date" name="date" type="date" value="<%= form.date %>">
+        <% if (errors.date) { %><p class="field__error"><%= errors.date %></p><% } %>
+      </div>
+      <div class="field">
+        <label for="time">Time</label>
+        <input id="time" name="time" type="time" value="<%= form.time %>">
+        <% if (errors.time) { %><p class="field__error"><%= errors.time %></p><% } %>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="button">Save</button>
+      <a class="button button--light" href="/trips/<%= trip._id %>">Cancel</a>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>

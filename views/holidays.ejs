@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+<div class="container">
+  <h1>Holidays</h1>
+
+  <form class="search search--short" action="/holidays" method="GET">
+    <div>
+      <label for="country">Country</label>
+      <select id="country" name="country">
+        <% countries.forEach(function (c) { %>
+          <option value="<%= c.code %>" <%= c === country ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div>
+      <label for="year">Year</label>
+      <select id="year" name="year">
+        <% for (let y = currentYear - 1; y <= currentYear + 3; y++) { %>
+          <option <%= y === year ? 'selected' : '' %>><%= y %></option>
+        <% } %>
+      </select>
+    </div>
+    <button class="button">Show</button>
+  </form>
+
+  <% if (error) { %><p class="error-box"><%= error %></p><% } %>
+
+  <% if (country) { %>
+    <div class="culture">
+      <div>
+        <img src="/posters/<%= country.code %>.jpg" alt="">
+        <p>On public holidays museums and shops can be closed. But it can also be the best day of the trip.</p>
+        <%# the link to Ramina's project, if it is running %>
+        <% if (holidayPlannerUrl) { %>
+          <p>See more in <a href="<%= holidayPlannerUrl %>/holidays?country=<%= country.iso2 %>&year=<%= year %>">Holiday Planner</a>.</p>
+        <% } %>
+      </div>
+      <div>
+        <h2><%= country.name %>, <%= year %></h2>
+        <% if (holidays.length === 0 && !error) { %><p>No holidays found for this year.</p><% } %>
+        <ul class="holidays">
+          <% holidays.forEach(function (holiday) { %>
+            <li>
+              <span class="holidays__date"><%= formatDate(holiday.date) %></span>
+              <span><b><%= holiday.name %></b> <span class="soft"><%= holiday.localName %></span></span>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,60 @@
+<%# form.ejs : one page for a new trip and for editing. "id" is empty for a new trip %>
+<%- include('../partials/header') %>
+<div class="sheet">
+  <h1><%= title %></h1>
+
+  <%# novalidate: the browser checks nothing, so we can see the messages from the server %>
+  <form action="<%= id ? '/trips/' + id + '/edit' : '/trips' %>" method="POST" novalidate>
+    <div class="field">
+      <label for="title">Title</label>
+      <input id="title" name="title" value="<%= form.title %>">
+      <% if (errors.title) { %><p class="field__error"><%= errors.title %></p><% } %>
+    </div>
+
+    <div class="field">
+      <label for="country">Country</label>
+      <select id="country" name="country">
+        <option value="">Choose a country</option>
+        <% countries.forEach(function (c) { %>
+          <option value="<%= c._id %>" <%= String(c._id) === String(form.country) ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+      <% if (errors.country) { %><p class="field__error"><%= errors.country %></p><% } %>
+    </div>
+
+    <div class="pair">
+      <div class="field">
+        <label for="startDate">First day</label>
+        <input id="startDate" name="startDate" type="date" value="<%= form.startDate %>">
+        <% if (errors.startDate) { %><p class="field__error"><%= errors.startDate %></p><% } %>
+      </div>
+      <div class="field">
+        <label for="endDate">Last day</label>
+        <input id="endDate" name="endDate" type="date" value="<%= form.endDate %>">
+        <% if (errors.endDate) { %><p class="field__error"><%= errors.endDate %></p><% } %>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <% ['idea', 'planned', 'completed'].forEach(function (status) { %>
+          <option <%= status === form.status ? 'selected' : '' %>><%= status %></option>
+        <% }) %>
+      </select>
+      <% if (errors.status) { %><p class="field__error"><%= errors.status %></p><% } %>
+    </div>
+
+    <div class="field">
+      <label for="notes">Notes (not required)</label>
+      <textarea id="notes" name="notes" rows="3"><%= form.notes %></textarea>
+      <% if (errors.notes) { %><p class="field__error"><%= errors.notes %></p><% } %>
+    </div>
+
+    <div class="actions">
+      <button class="button">Save</button>
+      <a class="button button--light" href="<%= id ? '/trips/' + id : '/trips' %>">Cancel</a>
+    </div>
+  </form>
+</div>
+<%- include('../partials/footer') %>

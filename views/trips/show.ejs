@@ -1,0 +1,58 @@
+<%- include('../partials/header') %>
+<section class="trip-head">
+  <div class="container trip-head__row">
+    <div>
+      <p><a href="/countries/<%= trip.country.code %>"><%= trip.country.name %></a></p>
+      <h1><%= trip.title %></h1>
+      <p class="lead"><%= formatDate(trip.startDate) %> to <%= formatDate(trip.endDate) %></p>
+      <p><span class="status status--<%= trip.status %>"><%= trip.status %></span></p>
+      <% if (trip.notes) { %><p><%= trip.notes %></p><% } %>
+      <div class="actions">
+        <a class="button" href="/trips/<%= trip._id %>/activities/new">Add an activity</a>
+        <a class="button button--light" href="/trips/<%= trip._id %>/edit">Edit trip</a>
+        <form action="/trips/<%= trip._id %>/delete" method="POST" onsubmit="return confirm('Delete this trip and its plan?')">
+          <button class="button button--light">Delete trip</button>
+        </form>
+      </div>
+    </div>
+    <img src="/posters/<%= trip.country.code %>.jpg" alt="">
+  </div>
+</section>
+
+<div class="container plan">
+  <% if (holidays.length > 0) { %>
+    <div class="alert">
+      <h3>Holidays during your trip</h3>
+      <ul>
+        <% holidays.forEach(function (holiday) { %>
+          <li><b><%= formatDate(holiday.date) %></b>: <%= holiday.name %></li>
+        <% }) %>
+      </ul>
+      <p>Museums and shops can be closed on these days.</p>
+    </div>
+  <% } %>
+
+  <% if (activities.length === 0) { %>
+    <p class="empty">The plan is empty. <a href="/trips/<%= trip._id %>/activities/new">Add the first activity</a></p>
+  <% } %>
+
+  <%# activities are sorted by date. We print the date only when a new day starts %>
+  <% let lastDay = ''; %>
+  <% activities.forEach(function (activity) { %>
+    <% const day = formatDate(activity.date); %>
+    <% if (day !== lastDay) { %>
+      <h2 class="day"><%= day %></h2>
+      <% lastDay = day; %>
+    <% } %>
+    <div class="activity">
+      <span class="activity__time"><%= activity.time %></span>
+      <%# the city is null if the administrator has deleted it %>
+      <span><b><%= activity.title %></b><br><span class="soft"><%= activity.city ? activity.city.name : 'No city' %></span></span>
+      <a href="/trips/<%= trip._id %>/activities/<%= activity._id %>/edit">Edit</a>
+      <form action="/trips/<%= trip._id %>/activities/<%= activity._id %>/delete" method="POST" onsubmit="return confirm('Delete this activity?')">
+        <button class="link-button">Delete</button>
+      </form>
+    </div>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>
