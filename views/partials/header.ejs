@@ -1,0 +1,32 @@
+<%# header.ejs : the top part of every page %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="header__row container">
+    <a class="logo" href="/"><img src="/favicon.svg" alt="" width="34" height="34">ATLAS</a>
+    <button class="menu-button" id="menu-button" type="button">Menu</button>
+    <nav class="menu" id="menu">
+      <a href="/countries">Countries</a>
+      <a href="/compare">Compare</a>
+      <a href="/holidays">Holidays</a>
+      <a href="/cities">Cities</a>
+      <span class="menu__space"></span>
+      <% if (user) { %>
+        <a href="/trips">My trips</a>
+        <form action="/logout" method="POST"><button class="menu__button">Log out (<%= user.name %>)</button></form>
+      <% } else { %>
+        <a href="/login">Log in</a>
+        <a class="button button--small" href="/register">Create account</a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+<main>
