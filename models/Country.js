@@ -1,3 +1,6 @@
+// Модель страны: общая информация и пять чисел Всемирного банка.
+// Страны добавляет seed.js из файла data/countries.json,
+// на сайте их можно только смотрет
 const mongoose = require('mongoose');
 
 // one number of the World Bank and its year, for example { value: 0.98, year: 2024 }

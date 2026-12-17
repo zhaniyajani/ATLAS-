@@ -1,6 +1,5 @@
 // config/indicators.js : the five World Bank indicators from the project Country Compare
 // field: the name of the field in the Country model
-// code: the name of the indicator in the World Bank API
 const INDICATORS = [
   {
     field: 'tourism',

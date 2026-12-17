@@ -1,12 +1,16 @@
-// activities: the lines of the plan inside a trip
+// Контроллер пунктов плана внутри поездки (например «09:00, Colosseum, Rome»).
+// Здесь создание, изменение и удаление. Список пунктов показывает
 const Activity = require('../models/Activity');
 const City = require('../models/City');
 const Trip = require('../models/Trip');
+// Ошибка Mongoose ----> простой объект { title: 'сообщение' }
 const getErrors = require('../utils/getErrors');
 
 // the trip must belong to the logged-in user
 async function findTrip(req) {
+  // id поездки из адреса, id of the user
   const trip = await Trip.findOne({ _id: req.params.id, user: req.session.user.id });
+  // findOne() возвращает null, если ничего не найдено
   if (!trip) {
     const error = new Error('Trip not found');
     error.status = 404;
@@ -27,8 +31,10 @@ async function findActivity(req, trip) {
 }
 
 async function renderForm(res, data) {
-  // only cities of the country of this trip
+  // Для списка берём только города страны этой поездки.
+  // sort({ name: 1 }): по алфавиту от A до Z
   const cities = await City.find({ country: data.trip.country }).sort({ name: 1 });
+  //передача данных в views/trips/activity.ejs
   res.render('trips/activity', {
     title: data.id ? 'Edit activity' : 'New activity',
     trip: data.trip,
@@ -40,9 +46,11 @@ async function renderForm(res, data) {
 }
 
 // CREATE: the empty form
+// GET /trips/:id/activities/new : пустая форма
 exports.showNew = async function (req, res, next) {
   try {
     const trip = await findTrip(req);
+    // slice(0, 10) оставляет первые 10 символов "2023-05-04"
     const firstDay = trip.startDate.toISOString().slice(0, 10);
     await renderForm(res, { trip: trip, form: { date: firstDay }, errors: {} });
   } catch (err) {
@@ -51,6 +59,7 @@ exports.showNew = async function (req, res, next) {
 };
 
 // CREATE: save the new activity
+// POST /trips/:id/activities : сохранение нового пункта
 exports.create = async function (req, res, next) {
   try {
     const trip = await findTrip(req);

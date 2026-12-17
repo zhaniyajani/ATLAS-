@@ -1,3 +1,6 @@
+// Модель страны: общая информация и пять чисел Всемирного банка.
+// Страны добавляет seed.js из файла data/countries.json,
+// на сайте их можно только смотрет
 const mongoose = require('mongoose');
 
 const tripSchema = new mongoose.Schema({
@@ -9,6 +12,8 @@ const tripSchema = new mongoose.Schema({
     minlength: [3, 'Title must have at least 3 characters'],
     maxlength: [60, 'Title must have 60 characters or fewer']
   },
+  // Страна поездки: храним id, а populate('country') подставит всю страну.
+  // В одной поездке одна страна
   country: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Country',
